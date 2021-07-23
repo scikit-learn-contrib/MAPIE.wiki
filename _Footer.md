@@ -26,7 +26,7 @@ Estimating uncertainties associated with AI predictions is already mandatory in 
 
 A variety of methods aiming at quantifying the uncertainties has been developed over the past decades. We can distinguish them into four categories: quantile regression, data perturbation, model perturbation, and bayesian inference.
 
-![list_methods.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/list_methods.png)
+![list_methods.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/list_methods.png?raw=true)
 
 The Table lists the main features of a selection of methods by emphasizing their advantages and drawbacks. On the first hand, simple methods like quantile regression can be easily used to estimate uncertainties with any type of models, but do not come with theoretical guarantees. On the other hand, sophisticated techniques like Bayesian inference make it possible to capture the different types of uncertainties and are backed with robust mathematical frameworks, but are usually model specific, computationally heavy, and require deep analysis and understanding of the methods.
 
@@ -42,18 +42,18 @@ MAPIE is based on the resampling methods introduced in a state-of-the-art resear
 The so-called Jackknife+ method is based on the construction of a set of *leave-one-out models*: each perturbed model is trained on the entire training data with one point removed. Interval predictions are then estimated from the distribution of the *leave-one-out* residuals estimated by these perturbed models.
 The novelty of this elegant method is that predictions on a new test sample are no longer centered on the predictions estimated out by the base model as with the standard jackknife method but on the predictions by each perturbed model. This small and seemingly minor change triggers a major result: estimated confidence intervals are always stable and theoretically guaranted !
 
-![jackknife.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/jackknife.png)
+![jackknife.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/jackknife.png?raw=true)
 
 In practice, when you aim for a confidence interval of let's say 90%, it means that you want to be 90% sure that the true value of your new observation lies within your prediction interval. Historical methods like the standard bootstrap or jackknife methods do not give you any guarantees on this claim and can suffer from high instabilities.
 With this method, the theorems described by Foygel-Barber et al. guarantee that this chance is always higher than 80% and in practice very close to 90\% most of the time. In other words, it means that $\sim$ 90\% of the target values of your new test samples will lie in the prediction intervals estimated with the Jackknife+ method. This strong stability is illustrated in the figure below.
 
-![uncertainty_example_blog.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/uncertainty_example_blog.png)
+![uncertainty_example_blog.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/uncertainty_example_blog.png?raw=true)
 
 However, the standard Jackknife+ method is computationally heavy as it requires to compute as many models as the number of training samples, it is therefore possible to adopt a lighter cross-validation approach, called the CV+. The CV+ method acts as a standard cross-validation: $K$ perturbed models are trained, with $K$ ranging typically from 5 to 10, on the entire training set with each fold removed, and the corresponding residuals are computed. As for the Jackknife+, prediction intervals are centered on the predictions peformed by each *out-of-fold* model. The same stability is therefore guaranteed by the theory although the prediction intervals are usually slightly wider since each perturbed model is trained on a lower number of samples.
 
 In the case where the cost of cross validation is to high, for instance due to a really heavy model or a huge dataset, it is still possible to estimate prediction intervals. You just need to split your training set into a training fold and a validation fold. The training fold is used for training the base model while the validation fold is used for calibrating the prediction intervals through residual estimation. The figure below describes the process.
 
-![prefit.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/prefit.png)
+![prefit.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/prefit.png?raw=true)
 
 
 
@@ -68,7 +68,7 @@ The package has therefore been written with state-of-the-art development standar
 
 We illustrate now how uncertainties can be easily estimated with MAPIE, with the example of a one-dimensional dataset generated from a simple $x \times \sin(x)$ function with a normal homoscedastic (i.e. which remains constant with x) noise. The data is given by the following figure
 
-![1d_data.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/1d_data.png)
+![1d_data.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/1d_data.png?raw=true)
 
 As previously mentioned, MAPIE can be used with any kind of sklearn-compatible regressor. Here, we compare the prediction intervals estimated by the CV+ method using three models:
 
@@ -142,7 +142,7 @@ for name, model in zip(model_names, models):
 
 The following figure compares the prediction intervals estimated by MAPIE (given by the blue areas) with the true confidence intervals used to generate the noise of our data (given by the dashed curves).
 
-![mapie_predictions.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/mapie_predictions.png)
+![mapie_predictions.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/mapie_predictions.png?raw=true)
 
 It can be seen that the prediction intervals estimated with MAPIE are indeed very close to the true confidence intervals. In fact, the *effective* coverage score, namely the number of test samples whose true values lie in the prediction intervals, is 97\% for a target coverage score of 95\%. 
 
