@@ -68,7 +68,7 @@ The package has therefore been written with state-of-the-art development standar
 
 We illustrate now how uncertainties can be easily estimated with MAPIE, with the example of a one-dimensional dataset generated from a simple $x \times \sin(x)$ function with a normal homoscedastic (i.e. which remains constant with x) noise. The data is given by the following figure
 
-![1d_data.png](https://github.com/scikit-learn-contrib/MAPIE/tree/master/doc/images/1d_data.png?raw=true)
+![1d_data.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/1d_data.png?raw=true)
 
 As previously mentioned, MAPIE can be used with any kind of sklearn-compatible regressor. Here, we compare the prediction intervals estimated by the CV+ method using three models:
 
