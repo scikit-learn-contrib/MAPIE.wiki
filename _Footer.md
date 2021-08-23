@@ -2,7 +2,7 @@
 # Title 2: Easily estimate the uncertainties of your machine learning model with MAPIE
 # Title 3: MAPIE: a Model Agnostic Prediction Interval Estimator
 
-After 25 years of success stories, modern machine learning is still at odds with the notion of uncertainty. Confidence intervals are not trendy and almost inexistant from top open-source libraries dedicated to machine learning. From a business point of view however, the very notion of uncertainty is deeply rooted in risk management, and is a must-have for any reliable Artificial Intelligence (AI) in production. In this article, we present MAPIE, an open-source package re-introducing the notion of uncertainty in AI, backed by a model-agnostic and user-friendly open-source implementation.
+After 25 years of success stories, modern machine learning (ML) is still at odds with the notion of uncertainty. Confidence intervals are not trendy and almost inexistant from top open-source libraries dedicated to machine learning. From a business point of view however, the very notion of uncertainty is deeply rooted in risk management, and is a must-have for any reliable Artificial Intelligence (AI) in production. In this article, we present MAPIE, an open-source package re-introducing the notion of uncertainty in AI, backed by a model-agnostic and user-friendly open-source implementation.
 
 ## AI predictions are always uncertain
 
@@ -24,15 +24,15 @@ Estimating uncertainties associated with AI predictions is already mandatory in 
 
 ## Why we developed MAPIE
 
-A variety of methods aiming at quantifying the uncertainties has been developed over the past decades. We can distinguish them into four categories: quantile regression, data perturbation, model perturbation, and bayesian inference.
+A variety of methods aiming at quantifying the uncertainties has been developed over the past decades. We can distinguish them mainly into four categories: quantile regression, data perturbation, model perturbation, and Bayesian inference.
 
 ![list_methods.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/list_methods.png?raw=true)
 
 The Table lists the main features of a selection of methods by emphasizing their advantages and drawbacks. On the first hand, simple methods like quantile regression can be easily used to estimate uncertainties with any type of models, but do not come with theoretical guarantees. On the other hand, sophisticated techniques like Bayesian inference make it possible to capture the different types of uncertainties and are backed with robust mathematical frameworks, but are usually model specific, computationally heavy, and require deep analysis and understanding of the methods.
 
-Robust packages that allow data scientists to readily estimate uncertainties associated with the predictions of any type of machine learning model were still lacking in the data science community. The scikit-learn library for instance does not come with robust and standard methods to quantify the uncertainties and only a handful of models come with uncertainty-quantification methods (like the long-standing jackknife method dating back from the 50's). 
+Robust packages that allow data scientists to readily estimate uncertainties associated with the predictions of any type of ML model were still lacking in the data science community. The scikit-learn library for instance does not provide robust and standard methods to quantify the uncertainties and only a handful of models come with uncertainty-quantification methods (like the long-standing jackknife method dating back from the 50's). 
 
-This is why we developed MAPIE, which stands for Model Agnostic Prediction Interval Estimator. MAPIE allows you to easily estimate uncertainties using your favourite scikit-learn compatible machine learning model through a simple user-friendly API. The package is based on state-of-the-art uncertainty-quantification methods that come with strong theoretical guarantees. At the moment, MAPIE can be used for regression problems only but its extension to classification and other settings is under active development.
+This is why we developed MAPIE, which stands for Model Agnostic Prediction Interval Estimator. MAPIE allows you to easily estimate uncertainties using your favourite scikit-learn compatible ML model through a simple user-friendly API. The package is based on state-of-the-art uncertainty-quantification methods that come with strong theoretical guarantees. At the moment, MAPIE can be used for regression problems only but its extension to classification and other settings is under active development.
 
 
 ## "With MAPIE, I am certain of my uncertainties"
@@ -40,7 +40,7 @@ This is why we developed MAPIE, which stands for Model Agnostic Prediction Inter
 MAPIE is based on the resampling methods introduced in a state-of-the-art research paper by R. Foygel-Barber et al. (2021) for estimating prediction intervals for regression purposes and coming with strong guarantees. MAPIE implements no less than 8 different methods from this paper, in particular the Jackknife+ and the CV+.
 
 The so-called Jackknife+ method is based on the construction of a set of *leave-one-out models*: each perturbed model is trained on the entire training data with one point removed. Interval predictions are then estimated from the distribution of the *leave-one-out* residuals estimated by these perturbed models.
-The novelty of this elegant method is that predictions on a new test sample are no longer centered on the predictions estimated out by the base model as with the standard jackknife method but on the predictions by each perturbed model. This small and seemingly minor change triggers a major result: estimated confidence intervals are always stable and theoretically guaranted !
+The novelty of this elegant method is that predictions on a new test sample are no longer centered on the predictions estimated out by the base model as with the standard jackknife method but on the predictions by each perturbed model. This small and seemingly minor change triggers a major result: estimated confidence intervals are always stable and theoretically guaranteed !
 
 ![jackknife.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/jackknife.png?raw=true)
 
@@ -49,9 +49,9 @@ With this method, the theorems described by Foygel-Barber et al. guarantee that 
 
 ![uncertainty_example_blog.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/uncertainty_example_blog.png?raw=true)
 
-However, the standard Jackknife+ method is computationally heavy as it requires to compute as many models as the number of training samples, it is therefore possible to adopt a lighter cross-validation approach, called the CV+. The CV+ method acts as a standard cross-validation: $K$ perturbed models are trained, with $K$ ranging typically from 5 to 10, on the entire training set with each fold removed, and the corresponding residuals are computed. As for the Jackknife+, prediction intervals are centered on the predictions peformed by each *out-of-fold* model. The same stability is therefore guaranteed by the theory although the prediction intervals are usually slightly wider since each perturbed model is trained on a lower number of samples.
+However, the standard Jackknife+ method is computationally heavy as it requires to compute as many models as the number of training samples, it is therefore possible to adopt a lighter cross-validation approach, called the CV+. The CV+ method acts as a standard cross-validation: $K$ perturbed models are trained, with $K$ ranging typically from 5 to 10, on the entire training set with each fold removed, and the corresponding residuals are computed. As for the Jackknife+, prediction intervals are centered on the predictions performed by each *out-of-fold* model. The same stability is therefore guaranteed by the theory although the prediction intervals are usually slightly wider since each perturbed model is trained on a lower number of samples.
 
-In the case where the cost of cross validation is to high, for instance due to a really heavy model or a huge dataset, it is still possible to estimate prediction intervals. You just need to split your training set into a training fold and a validation fold. The training fold is used for training the base model while the validation fold is used for calibrating the prediction intervals through residual estimation. The figure below describes the process.
+In the case where the cost of cross validation is too high, for instance due to a really heavy model or a huge dataset, it is still possible to estimate prediction intervals. You just need to split your training set into a training fold and a validation fold. The training fold is used for training the base model while the validation fold is used for calibrating the prediction intervals through residual estimation. The figure below describes the process.
 
 ![prefit.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/prefit.png?raw=true)
 
@@ -59,14 +59,14 @@ In the case where the cost of cross validation is to high, for instance due to a
 
 ## From a state-of-the-art research to a state-of-the-art package
 
-We have undertaken the development of MAPIE within the framework of the SimAI R&D project in collaboration with Michelin, ENS Paris-Saclay and the financial support of the Ile-de-France region. 
-The key point of this project was to develop a Python package that allowed data scientists to easily estimate uncertainties with any kind of scikit-learn-compatible regressor as base model. 
-The package has therefore been written with state-of-the-art development standards: unit tests with a 100\% coverage, continuous integration on several environments with Github actions, thorough documentation in readthedocs, and package publication on PyPi and conda.
+We have undertaken the development of MAPIE within the framework of the SimAI R&D project in collaboration with Michelin and ENS Paris-Saclay within the financial support of the Ile-de-France region. 
+The key point of this project was to develop a Python package that allowed data scientists to easily estimate uncertainties with any kind of scikit-learn-compatible model as base model. 
+The package has therefore been written with state-of-the-art development standards: unit tests with a 100\% coverage, continuous integration on several environments with Github actions, thorough documentation on readthedocs, and package publication both on PyPi and conda.
 
 
 ## MAPIE in practice
 
-We illustrate now how uncertainties can be easily estimated with MAPIE, with the example of a one-dimensional dataset generated from a simple $x \times \sin(x)$ function with a normal homoscedastic (i.e. which remains constant with x) noise. The data is given by the following figure
+We illustrate now how uncertainties can be easily estimated with MAPIE, with the example of a one-dimensional dataset generated from a simple $`x \times \sin(x)`$ function with a normal homoscedastic (i.e. which remains constant with x) noise. The data is given by the following figure
 
 ![1d_data.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/1d_data.png?raw=true)
 
