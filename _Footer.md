@@ -45,7 +45,7 @@ The novelty of this elegant method is that predictions on a new test sample are 
 ![jackknife.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/jackknife.png?raw=true)
 
 In practice, when you aim for a confidence interval of let's say 90%, it means that you want to be 90% sure that the true value of your new observation lies within your prediction interval. Historical methods like the standard bootstrap or jackknife methods do not give you any guarantees on this claim and can suffer from high instabilities.
-With this method, the theorems described by Foygel-Barber et al. guarantee that this chance is always higher than 80% and in practice very close to 90\% most of the time. In other words, it means that $`\sim`$ 90\% of the target values of your new test samples will lie in the prediction intervals estimated with the Jackknife+ method. This strong stability is illustrated in the figure below.
+With this method, the theorems described by Foygel-Barber et al. guarantee that this chance is always higher than 80% and in practice very close to 90\% most of the time. In other words, it means that `\sim` 90\% of the target values of your new test samples will lie in the prediction intervals estimated with the Jackknife+ method. This strong stability is illustrated in the figure below.
 
 ![uncertainty_example_blog.png](https://github.com/scikit-learn-contrib/MAPIE/blob/master/doc/images/uncertainty_example_blog.png?raw=true)
 
