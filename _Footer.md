@@ -57,7 +57,7 @@ In the case where the cost of cross validation is too high, for instance due to 
 
 ## From a state-of-the-art research to a state-of-the-art package
 
-We have undertaken the development of MAPIE within the framework of the SimAI R&D project in collaboration with Michelin and ENS Paris-Saclay within the financial support of the Ile-de-France region. 
+We have undertaken the development of MAPIE within the framework of the SimAI R&D project. This project is a collaboration between Quantmetry, an AI consulting company located in Paris, Michelin, and ENS Paris-Saclay within the financial support of the Ile-de-France region. 
 The key point of this project was to develop a Python package that allowed data scientists to easily estimate uncertainties with any kind of scikit-learn-compatible model as base model. 
 The package has therefore been written with state-of-the-art development standards: unit tests with a 100\% coverage, continuous integration on several environments with Github actions, thorough documentation on readthedocs, and package publication both on PyPi and conda.
 
