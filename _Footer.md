@@ -146,12 +146,13 @@ The following figure compares the prediction intervals estimated by MAPIE (given
 
 It can be seen that the prediction intervals estimated with MAPIE are indeed very close to the true confidence intervals. In fact, the *effective* coverage score, namely the number of test samples whose true values lie in the prediction intervals, is 97\% for a target coverage score of 95\%. 
 
-This example illustrates the use of MAPIE on very simple case. We can of course use MAPIE on much more sophisticated regression tasks, and we invite you to checkout the gallery example of the [MAPIE documentation](https://mapie.readthedocs.io/en/latest/auto_examples/index.html) if you want to explore other problems.
+This example illustrates the use of MAPIE on very simple case. We can of course use MAPIE on much more sophisticated regression tasks, and we invite you to checkout the gallery example of the [MAPIE documentation](https://mapie.readthedocs.io/en/latest/) if you want to explore other problems.
 
 
 ## Key milestones and takeaways
 
-- MAPIE is an open-source package written in Python that allows you to estimate prediction intervals with any kind of scikit-learn compatible regressor.
-- MAPIE is based on state-of-the-art resampling uncertainty quantification methods that come with strong theoretical guarantees.
-- MAPIE is now part of the scikit-learn ecosystem as a scikit-learn-contrib project. 
-- MAPIE has been presented at a ICML workshop focusing on distribution-free-uncertainty-quantification on July 25: https://sites.google.com/berkeley.edu/dfuq21/
+We have undertaken MAPIE, an open-source package written in Python that allows you to estimate prediction intervals with any kind of machine learning model, with a two-fold objective. First, MAPIE is fully compatible with scikit-learn and, as such, can be applied to any model coming with a scikit-learn API. Second, MAPIE uses state-of-the-art resampling uncertainty quantification methods allowing you to get strong theoretical guarantees for your prediction intervals.
+
+MAPIE can be easily installed via pip or conda and is now part of the scikit-learn ecosystem as a scikit-learn-contrib project. We presented MAPIE at a ICML workshop focusing on [distribution-free-uncertainty-quantification](https://sites.google.com/berkeley.edu/dfuq21/). 
+
+At the moment, MAPIE can only be used on single-output regression problems. But MAPIE is just at the beginning of its journey ! We are actively working on extending MAPIE to other settings, such as classification, or time-series problems. The Table below lists the active and foreseen projects.
