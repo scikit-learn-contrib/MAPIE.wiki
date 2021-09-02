@@ -1,6 +1,4 @@
-# Title 1: Uncertainties are back in machine learning ! 
-# Title 2: Easily estimate the uncertainties of your machine learning model with MAPIE
-# Title 3: MAPIE: a Model Agnostic Prediction Interval Estimator
+# With MAPIE, uncertainties are back in machine learning
 
 After 25 years of success stories, modern machine learning (ML) is still at odds with the notion of uncertainty. Confidence intervals are not trendy and almost inexistant from top open-source libraries dedicated to machine learning. From a business point of view however, the very notion of uncertainty is deeply rooted in risk management, and is a must-have for any reliable Artificial Intelligence (AI) in production. In this article, we present MAPIE, an open-source package re-introducing the notion of uncertainty in AI, backed by a model-agnostic and user-friendly open-source implementation.
 
